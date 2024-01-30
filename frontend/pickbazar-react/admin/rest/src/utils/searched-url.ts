@@ -117,4 +117,3 @@ export function extractHrefObjects(adminLinks: any) {
 
     return result;
 }
-

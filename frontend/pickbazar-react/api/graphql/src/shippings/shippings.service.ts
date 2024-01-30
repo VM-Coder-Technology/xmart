@@ -26,7 +26,7 @@ export class ShippingsService {
     return this.shippings[0];
   }
 
- 
+
   remove(id: number) {
     return this.shippings[0];
   }

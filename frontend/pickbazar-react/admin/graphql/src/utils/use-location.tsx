@@ -58,7 +58,7 @@ function getLocation(placeOrResult: any) {
   return location;
 }
 
-interface UseLocationProps { 
+interface UseLocationProps {
   onChange?: any;
   onChangeCurrentLocation?: any;
   setInputValue?: any;

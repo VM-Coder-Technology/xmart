@@ -68,7 +68,7 @@ export function useWishlist(options?: WishlistQueryOptions) {
     networkStatus,
     refetch
   } = useWishlistsQuery({
-    variables: { 
+    variables: {
       ...options,
       page: 1
     },
