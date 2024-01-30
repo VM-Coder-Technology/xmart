@@ -1,14 +1,14 @@
 """This module define API's config for seller"""
+
 from rest_framework import generics
 from rest_framework.permissions import IsAuthenticated
 from rest_framework_simplejwt.authentication import JWTAuthentication
-
 from .models.seller import SellerProfile
 from .permission import IsSeller
 from .serializers import SellerProfileSerializer
 
 
-class SellerProfile(generics.RetrieveUpdateAPIView):
+class SellerProfileView(generics.RetrieveUpdateAPIView):
     """Retrieve or update a seller profile instance."""
 
     queryset = SellerProfile.objects.all()
@@ -22,3 +22,6 @@ class SellerProfile(generics.RetrieveUpdateAPIView):
         queryset = self.get_queryset()
         obj = queryset.get(user=self.request.user)
         return obj
+    
+    # def perform_update(self, serializer):
+    #     serializer.save(user=self.request.user)

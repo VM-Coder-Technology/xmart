@@ -26,6 +26,7 @@ class User(AbstractUser):
         help_text="Choice for role.",
         max_length=20,
     )
+    #email = models.EmailField(unique=True, blank=False, null=False, editable=False)
     USERNAME_FIELD = "email"  # e.g: "username", "email"
     EMAIL_FIELD = "email"
     logged_in = models.BooleanField(
