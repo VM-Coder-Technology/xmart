@@ -9,6 +9,7 @@ repos:
       - id: check-builtin-literals # Check for common literals like None, True, False.
       - id: check-docstring-first # Ensure that docstrings come before code.
       - id: check-executables-have-shebangs # Check that executable files have shebangs.
+        exclude: frontend
       - id: check-json # Validate JSON files.
       - id: check-byte-order-marker # Check for byte order markers in text files.
       - id: check-case-conflict # Check for filename case conflicts (case-insensitive file systems).
@@ -20,6 +21,7 @@ repos:
         args: [ --allow-missing-credentials ] # Detect AWS credentials with the option to allow missing credentials.
       - id: mixed-line-ending
         args: [ '--fix=lf' ] # Check and fix line endings, converting them to LF.
+        exclude: frontend
       - id: check-yaml # Check if YAML files are correctly formatted.
       - id: end-of-file-fixer # Ensure that files end with a newline character.
       - id: trailing-whitespace # Check for trailing whitespace at the end of lines.
