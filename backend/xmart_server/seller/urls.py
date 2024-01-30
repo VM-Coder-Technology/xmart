@@ -1,8 +1,8 @@
 """This define urls for seller profile."""
 from django.urls import path
 
-from .views import SellerProfile
+from .views import SellerProfileView
 
 urlpatterns = [
-    path("profile/", SellerProfile.as_view()),
+    path("profile/", SellerProfileView.as_view()),
 ]

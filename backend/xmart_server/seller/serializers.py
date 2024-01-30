@@ -1,4 +1,8 @@
+"""This module represents seller serializers."""
+from typing import Any
+
 from rest_framework import serializers
+from user.serializers import UserSerializer
 
 from .models.seller import SellerProfile
 
@@ -6,13 +10,21 @@ from .models.seller import SellerProfile
 class SellerProfileSerializer(serializers.ModelSerializer):
     """Define seller profile serializer."""
 
+    user = UserSerializer()
+
     class Meta:
         model = SellerProfile
         fields = "__all__"
 
-    def to_representation(self, instance: SellerProfile) -> dict:
-        """Add user subjective fields"""
-        representation = super().to_representation(instance)
-        representation["first_name"] = instance.user.first_name
-        representation["last_name"] = instance.user.last_name
-        return representation
+    def save(self, **kwargs: Any) -> SellerProfile:
+        """Override serializer method."""
+        user_data = self.validated_data.pop("user", {})
+        seller_instance = super().save(**kwargs)
+
+        if user_data:
+            user_instance = seller_instance.user
+            for key, value in user_data.items():
+                setattr(user_instance, key, value)
+            user_instance.save()
+
+        return seller_instance
