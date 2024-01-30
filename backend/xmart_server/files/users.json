@@ -1,0 +1,22 @@
+[
+  {
+    "email": "customer@xmart.com",
+    "username": "testdistributor@xmart",
+    "first_name": "testdistributor@xmart",
+    "last_name": "testdistributor@xmart",
+    "phone_number": 123456789,
+    "role": "customer",
+    "country_code": "+1",
+    "password": "xmart@459"
+  },
+  {
+    "email": "seller@xmart.com",
+    "username": "seller@xmart",
+    "first_name": "seller@xmart",
+    "last_name": "seller@xmart",
+    "phone_number": 987654321,
+    "role": "seller",
+    "country_code": "+1",
+    "password": "xmart@459"
+  }
+]
