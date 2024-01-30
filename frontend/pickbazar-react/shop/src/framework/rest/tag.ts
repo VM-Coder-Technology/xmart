@@ -7,12 +7,12 @@ import { useRouter } from "next/router";
 
 export const useTags = (options: Pick<QueryOptions, 'limit'>) => {
   const { locale } = useRouter();
-  
+
   const formattedOptions = {
     ...options,
     language: locale
   };
-  
+
   const {
     data,
     isLoading,

@@ -68,7 +68,7 @@ query Wishlists($first: Int = 15, $page: Int) {
           value
         }
       }
-      
+
     }
     paginatorInfo {
       ...PaginatorParts

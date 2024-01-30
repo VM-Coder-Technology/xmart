@@ -103,7 +103,7 @@ const FilterCategoryGrid: React.FC<FilterCategoryGridProps> = ({
               <CategoryBreadcrumb
                 categories={[...parentCategories, selectedCategory]}
               />
-              
+
             </div>
           </Scrollbar>
         ) : (

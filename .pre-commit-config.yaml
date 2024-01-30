@@ -5,14 +5,23 @@ repos:
     hooks:
       - id: check-added-large-files
         args: [ '--maxkb=1024' ] # Check for large added files (greater than 1024 KB).
+        exclude: frontend
       - id: check-ast # Check for Python syntax tree issues.
+        exclude: frontend
       - id: check-builtin-literals # Check for common literals like None, True, False.
+        exclude: frontend
       - id: check-docstring-first # Ensure that docstrings come before code.
+        exclude: frontend
       - id: check-executables-have-shebangs # Check that executable files have shebangs.
+        exclude: frontend
       - id: check-json # Validate JSON files.
+        exclude: frontend
       - id: check-byte-order-marker # Check for byte order markers in text files.
+        exclude: frontend
       - id: check-case-conflict # Check for filename case conflicts (case-insensitive file systems).
+        exclude: frontend
       - id: check-merge-conflict # Check for Git merge conflict markers.
+        exclude: frontend
       - id: check-symlinks # Check for symlinks that point to non-existent files.
       - id: detect-private-key # Detect private keys in files.
       - id: destroyed-symlinks # Check for destroyed symlinks.
@@ -22,7 +31,9 @@ repos:
         args: [ '--fix=lf' ] # Check and fix line endings, converting them to LF.
       - id: check-yaml # Check if YAML files are correctly formatted.
       - id: end-of-file-fixer # Ensure that files end with a newline character.
+        exclude: frontend
       - id: trailing-whitespace # Check for trailing whitespace at the end of lines.
+        exclude: frontend
       - id: debug-statements # Detect common debug statements like 'print' and 'pdb'.
       - id: requirements-txt-fixer # Auto-format 'requirements.txt' files.
 
@@ -31,12 +42,14 @@ repos:
     rev: "22.3.0"
     hooks:
       - id: black # Configure Black code formatter.
+        exclude: frontend
 
   - repo: https://github.com/timothycrosley/isort
     rev: "5.12.0"
     hooks:
       - id: isort
         args: [ "--profile", "black" ]
+        exclude: frontend
 
   - repo: https://github.com/pycqa/flake8
     rev: "3.9.1"
@@ -44,10 +57,11 @@ repos:
       - id: flake8
         args: [ "--config=.flake8" ]
         additional_dependencies: [ flake8-docstrings, flake8-annotations ]
-#
-#  - repo: https://github.com/PyCQA/bandit
-#    rev: "1.7.0"
-#    hooks:
-#      - id: bandit
-#        language_version: python3
-#        args: [ "-c", "bandit.yml", "--exclude" ]
+        exclude: frontend
+
+  - repo: https://github.com/PyCQA/bandit
+    rev: "1.7.0"
+    hooks:
+      - id: bandit
+        language_version: python3
+        exclude: frontend

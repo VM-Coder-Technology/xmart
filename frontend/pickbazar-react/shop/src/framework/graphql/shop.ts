@@ -58,7 +58,7 @@ export const useGetSearchNearShops = ({ lat, lng }: { lat: string, lng: string }
     },
     notifyOnNetworkStatusChange: true,
   });
-  
+
   return {
     data: data?.findShopDistance,
     isLoading,

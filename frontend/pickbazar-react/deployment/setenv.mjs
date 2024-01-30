@@ -71,7 +71,7 @@ if(whichConfig == 1) {
             proxy_set_header Host $host;
             proxy_cache_bypass $http_upgrade;
         }
-    
+
        # For FrontEnd -> REST
        location /{
             proxy_pass http://localhost:3000;
@@ -81,7 +81,7 @@ if(whichConfig == 1) {
             proxy_set_header Host $host;
             proxy_cache_bypass $http_upgrade;
         }
-    
+
         location /admin{
             proxy_pass http://localhost:3002/admin;
             proxy_http_version 1.1;
@@ -90,7 +90,7 @@ if(whichConfig == 1) {
             proxy_set_header Host $host;
             proxy_cache_bypass $http_upgrade;
         }
-    
+
         location ~ /\\.(?!well-known).* {
             deny all;
         }
@@ -112,7 +112,7 @@ if(whichConfig == 1) {
 
         charset utf-8;
 
-       
+
         # For API
         location /graphql {
             proxy_pass http://localhost:4000;
@@ -122,7 +122,7 @@ if(whichConfig == 1) {
             proxy_set_header Connection 'upgrade';
             proxy_set_header Host $host;
         }
-    
+
         # For FrontEnd -> GraphQL
         location / {
             proxy_pass http://localhost:3000;
@@ -132,7 +132,7 @@ if(whichConfig == 1) {
             proxy_set_header Host $host;
             proxy_cache_bypass $http_upgrade;
         }
-    
+
         location /admin {
             proxy_pass http://localhost:3004/admin;
             proxy_http_version 1.1;
@@ -141,7 +141,7 @@ if(whichConfig == 1) {
             proxy_set_header Host $host;
             proxy_cache_bypass $http_upgrade;
         }
-    
+
         location ~ /\\.(?!well-known).* {
             deny all;
         }
