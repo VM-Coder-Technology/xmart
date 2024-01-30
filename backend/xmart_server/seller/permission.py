@@ -7,7 +7,7 @@ from user.enums.role_enum import RoleEnum
 class IsSeller(permissions.BasePermission):
     """Custom permission to only allow sellers to edit their own profile."""
 
-    def has_object_permission(self, request: HttpRequest, view, obj):
+    def has_object_permission(self, request: HttpRequest, view, obj) -> bool:
         """Define seller object permission."""
         if request.user.role == RoleEnum.SELLER:
             return True

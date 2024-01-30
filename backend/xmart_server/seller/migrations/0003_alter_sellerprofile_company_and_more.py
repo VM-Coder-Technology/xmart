@@ -6,28 +6,28 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('seller', '0002_alter_sellerprofile_user'),
+        ("seller", "0002_alter_sellerprofile_user"),
     ]
 
     operations = [
         migrations.AlterField(
-            model_name='sellerprofile',
-            name='company',
+            model_name="sellerprofile",
+            name="company",
             field=models.CharField(blank=True, max_length=100, null=True),
         ),
         migrations.AlterField(
-            model_name='sellerprofile',
-            name='company_address',
+            model_name="sellerprofile",
+            name="company_address",
             field=models.TextField(blank=True, null=True),
         ),
         migrations.AlterField(
-            model_name='sellerprofile',
-            name='location',
+            model_name="sellerprofile",
+            name="location",
             field=models.CharField(blank=True, max_length=100, null=True),
         ),
         migrations.AlterField(
-            model_name='sellerprofile',
-            name='physical_address',
+            model_name="sellerprofile",
+            name="physical_address",
             field=models.TextField(blank=True, null=True),
         ),
     ]

@@ -10,7 +10,7 @@ class Command(BaseCommand):
 
     help = "Check and create users from a JSON file"
 
-    def handle(self, *args, **options):
+    def handle(self, *args, **options) -> None:
         """Create user in database"""
         json_file_path = "files/users.json"
 

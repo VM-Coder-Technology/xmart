@@ -1,4 +1,7 @@
+from typing import Any
+
 from rest_framework import serializers
+from user.serializers import UserSerializer
 
 from .models.seller import SellerProfile
 
@@ -6,32 +9,21 @@ from .models.seller import SellerProfile
 class SellerProfileSerializer(serializers.ModelSerializer):
     """Define seller profile serializer."""
 
+    user = UserSerializer()
+
     class Meta:
         model = SellerProfile
         fields = "__all__"
 
-    def to_representation(self, instance: SellerProfile) -> dict:
-        """Add user subjective fields"""
-        representation = super().to_representation(instance)
-        representation["first_name"] = instance.user.first_name
-        representation["last_name"] = instance.user.last_name
-        return representation
+    def save(self, **kwargs: Any) -> SellerProfile:
+        """Override serializer method."""
+        user_data = self.validated_data.pop("user", {})
+        seller_instance = super().save(**kwargs)
 
-# class SellerProfileSerializer(serializers.ModelSerializer):
-#     """Define seller profile serializer."""
+        if user_data:
+            user_instance = seller_instance.user
+            for key, value in user_data.items():
+                setattr(user_instance, key, value)
+            user_instance.save()
 
-#     first_name = serializers.CharField(source='user.first_name', required=True)
-#     last_name = serializers.CharField(source='user.last_name', required=True)
-
-#     class Meta:
-#         model = SellerProfile
-#         fields = ['id', 'user', 'company', 'location', 'physical_address', 'company_address', 'company_url', 'first_name', 'last_name']
-
-#     def update(self, instance, validated_data):
-#         user_data = validated_data.pop('user', {})
-#         instance = super().update(instance, validated_data)
-#         user = instance.user
-#         user.first_name = user_data.get('first_name', user.first_name)
-#         user.last_name = user_data.get('last_name', user.last_name)
-#         user.save()
-#         return instance
+        return seller_instance
