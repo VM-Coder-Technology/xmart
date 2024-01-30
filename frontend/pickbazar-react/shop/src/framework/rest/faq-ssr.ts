@@ -24,7 +24,7 @@ export const getStaticProps: GetStaticProps = async ({ locale }) => {
     [API_ENDPOINTS.FAQS, {
       faq_type: 'global',
       issued_by: 'Super Admin',
-      limit: LIMIT, 
+      limit: LIMIT,
       language: locale,
     }],
     ({ queryKey }) => client.faqs.all(queryKey[1] as FaqsQueryOptions)
@@ -36,4 +36,3 @@ export const getStaticProps: GetStaticProps = async ({ locale }) => {
     },
   };
 };
-

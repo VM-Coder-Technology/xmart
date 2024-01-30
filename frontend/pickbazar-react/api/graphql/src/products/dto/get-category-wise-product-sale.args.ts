@@ -8,4 +8,3 @@ export class GetCategoryWiseProductsSaleArgs {
   searchJoin?: string;
   search?: string;
 }
-

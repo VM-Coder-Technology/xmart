@@ -17,4 +17,3 @@ export class GetProductsDraftArgs {
   page?: number;
   first?: number;
 }
-
