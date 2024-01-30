@@ -4,4 +4,3 @@ export const AI = [
       value:'openai',
     },
   ];
-
