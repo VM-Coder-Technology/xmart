@@ -18,7 +18,7 @@ class SellerProfile(models.Model):
     company_url = models.URLField(blank=True)
 
     def __str__(self) -> str:
-        """Define string representation for django admin"""
+        """Define string representation for django admin."""
         return f"{self.user}"
 
     @receiver(post_save, sender=User)
