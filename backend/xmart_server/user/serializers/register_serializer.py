@@ -106,6 +106,8 @@ class ResendActivationEmailSerializer(serializers.Serializer):
 
 
 class UserSerializer(serializers.ModelSerializer):
+    """Define user serializer."""
+
     class Meta:
         model = User
         fields = ["first_name", "last_name", "email", "phone_number", "country_code"]
