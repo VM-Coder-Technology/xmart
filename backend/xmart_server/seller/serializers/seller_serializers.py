@@ -2,9 +2,8 @@
 from typing import Any
 
 from rest_framework import serializers
+from seller.models import SellerProfile
 from user.serializers import UserSerializer
-
-from .models.seller import SellerProfile
 
 
 class SellerProfileSerializer(serializers.ModelSerializer):

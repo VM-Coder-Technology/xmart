@@ -1,7 +1,10 @@
 """This module provides urls to views."""
 from django.urls import path
 
-from .views import LoginView, RegisterView, ResendEmailVerificationView, VerifyEmailView
+from .views.login_view import LoginView
+from .views.register_view import RegisterView
+from .views.resend_email_view import ResendEmailVerificationView
+from .views.verify_email_view import VerifyEmailView
 
 urlpatterns = [
     path("register/", RegisterView.as_view()),

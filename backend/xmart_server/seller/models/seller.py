@@ -4,7 +4,7 @@ from typing import Any
 from django.db import models
 from django.db.models.signals import post_save
 from django.dispatch import receiver
-from user.models import User
+from user.models import RoleEnum, User
 
 
 class SellerProfile(models.Model):
@@ -23,8 +23,9 @@ class SellerProfile(models.Model):
 
     @receiver(post_save, sender=User)
     def create_seller_profile(
-        sender, instance: User, created: None, **kwargs: Any
+        sender, instance: User, created: bool, **kwargs: Any
     ) -> None:
-        """Signal to create a SellerProfile when a new User is created."""
-        if created and instance.role == "Seller":
+        """Create a SellerProfile when a new User is created."""
+        if created and instance.role.lower() == RoleEnum.SELLER.value:
+            """Create a new seller profile for the user"""
             SellerProfile.objects.create(user=instance)
