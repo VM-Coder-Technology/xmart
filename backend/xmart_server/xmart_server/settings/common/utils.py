@@ -16,6 +16,7 @@ def get_installed_apps(debug: bool) -> typing.List:
     xmart_apps = [
         "project_utils",
         "user",
+        "seller",
     ]
 
     third_party_packages = [

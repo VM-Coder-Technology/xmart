@@ -63,7 +63,7 @@ const PaymentSubGrid: React.FC<{
       setSubGateway('');
     }
   }, [gateway, subGateway]);
-  
+
   return (
     <Fragment>
       {gateway && gateway === 'PAYMONGO' ? (

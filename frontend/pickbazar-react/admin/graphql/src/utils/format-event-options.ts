@@ -78,4 +78,3 @@ export function formatNotificationOptions (options: NotificationOption[]): Forma
 
   return formattedObject;
 };
-

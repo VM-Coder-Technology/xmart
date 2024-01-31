@@ -12,7 +12,7 @@ from rest_framework_simplejwt.tokens import Token
 from .models import Email_verification, User
 
 
-class UserSerializer(serializers.ModelSerializer):
+class RegisterUserSerializer(serializers.ModelSerializer):
     """Provide models and fields."""
 
     password2 = serializers.CharField(style={"input_type": "password"}, write_only=True)
@@ -103,3 +103,12 @@ class ResendActivationEmailSerializer(serializers.Serializer):
     """Define serializer for resend activation email."""
 
     email = serializers.EmailField(max_length=300, allow_null=False, allow_blank=False)
+
+
+class UserSerializer(serializers.ModelSerializer):
+    """Define user serializer."""
+
+    class Meta:
+        model = User
+        fields = ["first_name", "last_name", "email", "phone_number", "country_code"]
+        read_only_fields = ["email"]

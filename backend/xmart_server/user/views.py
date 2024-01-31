@@ -10,9 +10,9 @@ from rest_framework import generics, status
 from rest_framework.response import Response
 from rest_framework_simplejwt.views import TokenObtainPairView
 from user.serializers import (
+    RegisterUserSerializer,
     ResendActivationEmailSerializer,
     UserLoginSerializer,
-    UserSerializer,
 )
 from xmart_server.settings.common import SITE_DOMAIN
 
@@ -22,7 +22,7 @@ from .models import Email_verification, User
 class RegisterView(generics.GenericAPIView):
     """Define user registration flow."""
 
-    serializer_class = UserSerializer
+    serializer_class = RegisterUserSerializer
 
     def post(self, request: HttpRequest, *args: Any, **kwargs: Any) -> Response:
         """Process user registration and validations."""

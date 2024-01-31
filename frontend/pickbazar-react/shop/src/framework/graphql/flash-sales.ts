@@ -49,7 +49,7 @@ export function useFlashSale({
   slug: string;
   language: string;
 }) {
-  
+
   const {
     data,
     loading: isLoading,

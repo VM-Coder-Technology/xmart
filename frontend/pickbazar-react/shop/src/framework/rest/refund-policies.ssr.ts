@@ -43,4 +43,3 @@ export const getVendorStaticProps: GetStaticProps = async ({ locale }) => {
     revalidate: 10,
   };
 };
-

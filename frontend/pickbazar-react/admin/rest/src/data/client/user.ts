@@ -123,5 +123,5 @@ export const userClient = {
       search: HttpClient.formatSearchParams({ name, is_active }),
     });
   },
-  
+
 };

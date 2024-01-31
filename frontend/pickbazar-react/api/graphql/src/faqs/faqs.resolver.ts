@@ -35,4 +35,3 @@ export class FaqsResolver {
     return this.faqsService.remove(id);
   }
 }
-
