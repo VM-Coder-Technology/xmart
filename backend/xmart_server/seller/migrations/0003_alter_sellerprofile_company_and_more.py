@@ -4,6 +4,7 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
+    """Alter operation utility for seller profile."""
 
     dependencies = [
         ("seller", "0002_alter_sellerprofile_user"),

@@ -1,3 +1,4 @@
+"""This module define seller schema."""
 from typing import Any
 
 from django.db import models
@@ -20,16 +21,10 @@ class SellerProfile(models.Model):
         """Define string representation for django admin"""
         return f"{self.user}"
 
-    # @receiver(post_save, sender=User)
-    # def create_seller_profile(sender, instance: User, created, **kwargs: Any) -> None:
-    #     """"""
-    #     pass
-    
     @receiver(post_save, sender=User)
-    # def create_seller_profile(sender, instance, created, **kwargs):
-    def create_seller_profile(sender, instance: User, created, **kwargs: Any) -> None:
-        print(f"User created: {created}, Role: {instance.role}")
-        """Signal to create a SellerProfile when a new User is created"""
-        if created and instance.role == 'Seller':
+    def create_seller_profile(
+        sender, instance: User, created: None, **kwargs: Any
+    ) -> None:
+        """Signal to create a SellerProfile when a new User is created."""
+        if created and instance.role == "Seller":
             SellerProfile.objects.create(user=instance)
-            print("SellerProfile created successfully")
