@@ -1,11 +1,12 @@
 """This module define register serializer utility."""
 from datetime import timedelta
-from user.models import Email_verification, User
-from rest_framework import serializers
+
 import django.contrib.auth.password_validation as validators
 from django.core import exceptions
 from django.utils import timezone
 from project_utils.verification_email import send_verification_email
+from rest_framework import serializers
+from user.models import Email_verification, User
 
 
 class RegisterUserSerializer(serializers.ModelSerializer):

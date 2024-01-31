@@ -1,13 +1,13 @@
-"""This module provides resend email for user.""" 
+"""This module provides resend email for user."""
 
 from typing import Any
+
 from django.http import HttpRequest
+from rest_framework import generics, status
 from rest_framework.response import Response
 from user.models import Email_verification, User
-from rest_framework import generics, status
-from user.serializers import (
-    ResendActivationEmailSerializer
-)
+from user.serializers import ResendActivationEmailSerializer
+
 
 class ResendEmailVerificationView(generics.GenericAPIView):
     """Provides resend email verification process."""

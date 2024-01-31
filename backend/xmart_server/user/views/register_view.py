@@ -1,13 +1,11 @@
 """This module provides registration for user."""
 from typing import Any
 
-from django.views import View
 from django.http import HttpRequest
 from rest_framework import generics, status
 from rest_framework.response import Response
-from user.serializers import (
-    RegisterUserSerializer
-)
+from user.serializers import RegisterUserSerializer
+
 
 class RegisterView(generics.GenericAPIView):
     """Define user registration flow."""

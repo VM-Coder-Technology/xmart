@@ -1,7 +1,7 @@
 """Define admin panel for seller."""
 from django.contrib import admin
-from seller.models import SellerProfile
-from seller.models import Product, ProductType
+from seller.models import Product, ProductType, SellerProfile
+
 
 class SellerProfile_Admin(admin.ModelAdmin):
     """Customize model according to need."""

@@ -1,12 +1,13 @@
 """This module provides verify email for user."""
 
-from django.shortcuts import render
 from django.http import HttpRequest
-from user.models import Email_verification
-from rest_framework import status
-from django.views import View
-from xmart_server.settings.common import SITE_DOMAIN
+from django.shortcuts import render
 from django.utils import timezone
+from django.views import View
+from rest_framework import status
+from user.models import Email_verification
+from xmart_server.settings.common import SITE_DOMAIN
+
 
 class VerifyEmailView(View):
     """User email verification process."""
