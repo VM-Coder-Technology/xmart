@@ -8,11 +8,13 @@ from .product_type import ProductType
 class Product(models.Model):
     """A model representing individual products."""
 
-    user = models.ForeignKey("user.User", on_delete=models.CASCADE, unique=True)
+    seller = models.ForeignKey("user.User", on_delete=models.CASCADE, unique=True)
     name = models.CharField(max_length=255)
     product_type = models.ForeignKey(ProductType, on_delete=models.CASCADE)
-    price = models.DecimalField(max_digits=10, decimal_places=2)
+    price = models.IntegerField(blank=False, null=False)
+    stock = models.IntegerField(blank=False, null=False)
     description = models.TextField(blank=True, null=True)
+    active = models.BooleanField(default=True)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
