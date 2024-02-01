@@ -12,12 +12,11 @@ class ProductAdmin(admin.ModelAdmin):
         "product_type",
         "price",
         "stock",
-        "active",
         "created_at",
         "updated_at",
     ]
     filter_horizontal = ()
-    list_filter = ["product_type", "created_at", "updated_at"]
+    list_filter = ["product_type", "active"]
     fieldsets = ()
 
 

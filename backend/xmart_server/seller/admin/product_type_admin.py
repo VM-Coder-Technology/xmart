@@ -7,7 +7,7 @@ from seller.models import Product
 class ProductTypeAdmin(admin.ModelAdmin):
     """Customize model according to need."""
 
-    list_display = ["name", "description", "created_at", "superuser"]
+    list_display = ["name", "created_at", "superuser"]
     filter_horizontal = ()
     list_filter = ("created_at", "user")
     fieldsets = ()
