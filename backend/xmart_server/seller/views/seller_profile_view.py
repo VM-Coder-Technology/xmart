@@ -16,7 +16,6 @@ class SellerProfileView(generics.RetrieveUpdateAPIView):
     authentication_classes = [JWTAuthentication]
     serializer_class = SellerProfileSerializer
     permission_classes = [IsSeller, IsAuthenticated]
-    pagination_class = None
 
     def get_object(self) -> SellerProfile:
         """Get seller profile object."""
