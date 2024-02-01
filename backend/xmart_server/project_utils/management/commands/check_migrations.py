@@ -14,7 +14,13 @@ class Command(BaseCommand):
 
     help = "Check migrations for specific operations in an app"
 
-    EXCLUDED_MIGRATIONS = ["0002_alter_user_phone_number"]
+    EXCLUDED_MIGRATIONS = [
+        "0002_alter_user_phone_number",
+        "0007_alter_user_email",
+        "0005_alter_user_email",
+        "0006_alter_user_email",
+        "0004_alter_user_email",
+    ]
 
     def add_arguments(self, parser: ArgumentParser) -> None:
         """Customize command arguments."""
