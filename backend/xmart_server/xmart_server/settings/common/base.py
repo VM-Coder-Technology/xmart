@@ -71,6 +71,7 @@ USE_TZ = True
 
 STATIC_URL = "/static/"
 MEDIA_URL = "/media/"
+MEDIA_ROOT = os.path.join(BASE_DIR, "media")
 STATIC_ROOT = os.path.join(f"{BASE_DIR}", "static")
 BUILD_SHA = os.environ.get("BUILD_SHA", default="NOT_FOUND")
 SITE_DOMAIN = os.environ.get("SITE_DOMAIN", default=None)

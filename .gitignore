@@ -5,3 +5,4 @@
 *.pyc
 .idea/
 *.env
+backend/xmart_server/media

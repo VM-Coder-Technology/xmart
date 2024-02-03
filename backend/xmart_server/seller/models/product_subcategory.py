@@ -12,6 +12,9 @@ class ProductSubCategory(models.Model):
     )
     name = models.CharField(max_length=100, unique=True)
     description = models.TextField(blank=True, null=True)
+    image = models.ImageField(
+        upload_to="media/product/sub_category", blank=True, null=True
+    )
     created_at = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):
