@@ -1,10 +1,10 @@
 """Module for registering the Product model with the Django admin panel."""
 
 from django.contrib import admin
-from seller.models import ProductType
+from seller.models import ProductCategory
 
 
-class ProductTypeAdmin(admin.ModelAdmin):
+class ProductCategoryAdmin(admin.ModelAdmin):
     """Customize model according to need."""
 
     list_display = ["name", "superuser", "created_at"]
@@ -13,4 +13,4 @@ class ProductTypeAdmin(admin.ModelAdmin):
     fieldsets = ()
 
 
-admin.site.register(ProductType, ProductTypeAdmin)
+admin.site.register(ProductCategory, ProductCategoryAdmin)

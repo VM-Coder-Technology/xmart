@@ -1,1 +1,1 @@
-from .Is_seller import *
+from .Is_seller import IsSeller

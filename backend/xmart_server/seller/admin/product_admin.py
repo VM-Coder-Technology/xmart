@@ -8,15 +8,17 @@ class ProductAdmin(admin.ModelAdmin):
     """Customize model according to need."""
 
     list_display = [
+        "id",
         "name",
-        "product_type",
+        "product_category",
         "price",
         "stock",
-        "created_at",
+        "soft_delete",
+        "seller",
         "updated_at",
     ]
     filter_horizontal = ()
-    list_filter = ["product_type", "active"]
+    list_filter = ["product_category", "active", "seller", "soft_delete"]
     fieldsets = ()
 
 

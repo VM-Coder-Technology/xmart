@@ -1,3 +1,4 @@
 from .product import *
-from .product_type import *
+from .product_category import *
+from .product_subcategory import *
 from .seller import *
