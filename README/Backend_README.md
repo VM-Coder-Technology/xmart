@@ -77,3 +77,7 @@ poetry run python manage.py runserver
 ```
 
 Now, your Xmart project should be set up and running. Visit `http://127.0.0.1:8000/` in your browser to access the application.
+
+
+## 8. Postman collection
+[<img src="https://run.pstmn.io/button.svg" alt="Run In Postman" style="width: 128px; height: 32px;">](https://cloudy-trinity-263578.postman.co/collection/24731958-d78b2d1f-d83e-4178-a20e-9ad2d23098eb?source=rip_markdown&env=32632875-d6c99b15-4ced-4da1-9ba8-977b5303439f)
