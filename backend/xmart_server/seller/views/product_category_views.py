@@ -1,3 +1,4 @@
+"""Module containing views for managing product-category."""
 from typing import Any
 
 from django.http import HttpRequest
@@ -11,6 +12,8 @@ from ..serializers import ProductCategorySerializer
 
 
 class ProductCategoryViewSet(viewsets.ModelViewSet):
+    """View set for managing product-categories."""
+
     queryset = ProductCategory.objects.all()
     serializer_class = ProductCategorySerializer
     filter_backends = [filters.SearchFilter]
