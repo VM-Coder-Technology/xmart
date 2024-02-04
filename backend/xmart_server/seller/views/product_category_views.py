@@ -1,21 +1,25 @@
-"""This module contains views related to product types."""
+"""Module containing views for managing product-category."""
 from typing import Any
 
 from django.http import HttpRequest
-from rest_framework import viewsets
+from rest_framework import filters, viewsets
 from rest_framework.exceptions import MethodNotAllowed
+from rest_framework.permissions import IsAuthenticated
 from rest_framework_simplejwt.authentication import JWTAuthentication
 
 from ..models import ProductCategory
 from ..serializers import ProductCategorySerializer
 
 
-class ProductCategoryViewset(viewsets.ModelViewSet):
-    """Define product category API set."""
+class ProductCategoryViewSet(viewsets.ModelViewSet):
+    """View set for managing product-categories."""
 
     queryset = ProductCategory.objects.all()
     serializer_class = ProductCategorySerializer
+    filter_backends = [filters.SearchFilter]
+    search_fields = ["name"]
     authentication_classes = [JWTAuthentication]
+    permission_classes = [IsAuthenticated]
 
     def perform_update(self, serializer: ProductCategorySerializer) -> MethodNotAllowed:
         """Restrict update method."""

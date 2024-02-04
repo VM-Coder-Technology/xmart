@@ -35,7 +35,7 @@ Follow these steps to successfully submit your task:
 ## 7. CI Checks
 
 - Ensure all CI checks related to code quality and migration pass.
-  - If code quality checks fail locally, run the pre-commit command again and push the code.
+  - If code quality checks fail locally, run the `pre-commit run --all-files` command again and push the code.
   - If migration CI fails, connect with the backend developer.
 
 ## 8. Merge

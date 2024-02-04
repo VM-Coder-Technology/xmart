@@ -15,7 +15,7 @@ class IsSeller(permissions.BasePermission):
         self, request: HttpRequest, view: None, obj: Product
     ) -> bool:
         """Define object-level permission for PUT and PATCH."""
-        if request.method in ["PUT", "PATCH", "DELETE"]:
+        if request.method in self.UNSAFE_METHODS:
             # Allow PUT and PATCH only if the user is the seller of the object
             return obj.seller == request.user
         else:
@@ -24,7 +24,6 @@ class IsSeller(permissions.BasePermission):
 
     def has_permission(self, request: HttpRequest, view: None) -> bool:
         """Check if the user associated with the request is a seller."""
-        # """Define seller permission for different HTTP methods."""
         if request.method in self.SAFE_METHODS:
             # Allow GET and LIST for all users
             return True
@@ -32,7 +31,6 @@ class IsSeller(permissions.BasePermission):
             request.method in self.UNSAFE_METHODS
             and request.user.role == RoleEnum.SELLER.value
         ):
-            print(request.user)
             # Allow POST, PUT/PATCH, DELETE for sellers
             return True
         else:

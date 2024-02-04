@@ -23,6 +23,7 @@ def get_installed_apps(debug: bool) -> typing.List:
         "rest_framework",
         "rest_framework_simplejwt",
         "drf_yasg",
+        "django_filters",
     ]
 
     installed_apps = default_apps + xmart_apps + third_party_packages

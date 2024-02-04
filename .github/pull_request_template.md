@@ -49,3 +49,4 @@ Ensure the following items are checked before merging the pull request:
 - [ ] The changes introduce no new warnings or errors.
 - [ ] Extensive testing has been conducted, and all tests pass successfully.
 - [ ] Any new or existing tests are appropriately documented.
+- [ ] Updated issue board with respective status and labels.
