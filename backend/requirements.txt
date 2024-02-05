@@ -11,6 +11,7 @@ distlib==0.3.8
 Django==4.1.13
 django-cors-headers==4.3.1
 django-environ==0.11.2
+django-filter==23.5
 djangorestframework==3.14.0
 djangorestframework-simplejwt==5.3.1
 drf-yasg==1.21.7
@@ -29,13 +30,14 @@ msgpack==1.0.7
 nodeenv==1.8.0
 packaging==23.2
 pexpect==4.9.0
+pillow==10.2.0
 pkginfo==1.9.6
 platformdirs==4.1.0
 poetry==1.7.1
 poetry-core==1.8.1
 poetry-plugin-export==1.6.0
 pre-commit==3.6.0
-psycopg2==2.9.9
+psycopg2-binary==2.9.9
 ptyprocess==0.7.0
 PyJWT==2.8.0
 pyproject_hooks==1.0.0
@@ -55,4 +57,5 @@ tzdata==2023.4
 uritemplate==4.1.1
 urllib3==2.1.0
 virtualenv==20.25.0
+-e git+https://github.com/VM-Coder-Technology/xmart.git@e0fe7885064f25918ed8f9e99791f5564c887d04#egg=xmart_server&subdirectory=backend
 zipp==3.17.0

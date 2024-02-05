@@ -7,16 +7,9 @@ from .models import Email_verification, User
 class User_Admin(admin.ModelAdmin):
     """Admin configuration for the User model."""
 
-    list_display = [
-        "id",
-        "username",
-        "email",
-        "account_verified",
-        "role",
-        "logged_in",
-    ]
+    list_display = ["id", "username", "email", "email_verified", "role", "logged_in"]
     filter_horizontal = ()
-    list_filter = ["role", "email", "account_verified"]
+    list_filter = ["role", "email_verified"]
     fieldsets = ()
 
 

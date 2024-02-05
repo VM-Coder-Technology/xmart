@@ -15,11 +15,12 @@ class Command(BaseCommand):
     help = "Check migrations for specific operations in an app"
 
     EXCLUDED_MIGRATIONS = [
-        "0002_alter_user_phone_number",
-        "0007_alter_user_email",
-        "0005_alter_user_email",
-        "0006_alter_user_email",
-        "0004_alter_user_email",
+        "0004_alter_product_seller",
+        "0002_remove_sellerprofile_account_authorized",
+        "0007_alter_sellerprofile_user",
+        "0006_alter_product_image",
+        "0002_customeraddress_district_alter_customeraddress_user",
+        "0004_alter_customerprofile_user",
     ]
 
     def add_arguments(self, parser: ArgumentParser) -> None:
@@ -49,7 +50,7 @@ class Command(BaseCommand):
         if app_name:
             return [app_name]
         installed_apps = get_installed_apps(debug=False)
-        xmart_apps = installed_apps[6:8]
+        xmart_apps = installed_apps[6:10]
         return xmart_apps
 
     def process_migrations(

@@ -2,8 +2,8 @@
   {
     "email": "customer@xmart.com",
     "username": "customer@xmart",
-    "first_name": "testdistributor@xmart",
-    "last_name": "testdistributor@xmart",
+    "first_name": "customer@xmart",
+    "last_name": "customer@xmart",
     "phone_number": 123456789,
     "role": "customer",
     "country_code": "+1",

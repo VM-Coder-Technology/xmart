@@ -1,7 +1,9 @@
-"""This module define login serializer utility."""
+"""Module containing serializers for user login functionality."""
 from rest_framework import serializers
 from rest_framework_simplejwt.serializers import TokenObtainPairSerializer
 from rest_framework_simplejwt.tokens import Token
+from seller.models import SellerProfile
+from user.enums.role_enum import RoleEnum
 from user.models import User
 
 
@@ -23,16 +25,44 @@ class UserLoginSerializer(TokenObtainPairSerializer):
         """Validate the user data."""
         email = data.get("email")
         password = data.get("password")
+        self.validate_email_and_password(email, password)
+        user = self.get_user_by_email(email)
+        self.check_user_existence(user)
+        self.check_email_verification(user)
+        self.check_seller_authorization(user)
+        validate_data = super().validate(data)
+        self.update_user_login_status(user)
+        return validate_data
 
+    def validate_email_and_password(self, email: str, password: str) -> None:
+        """Validate email and password presence."""
         if email is None:
             raise serializers.ValidationError("An email address is required to log in.")
         if password is None:
             raise serializers.ValidationError("A password is required to log in.")
 
-        validate_data = super().validate(data)
-        user = self.user
-        if not user.account_verified:
+    def get_user_by_email(self, email: str) -> User:
+        """Get user by email."""
+        return User.objects.filter(email=email).first()
+
+    def check_user_existence(self, user: User) -> None:
+        """Check if user exists."""
+        if not user:
+            raise serializers.ValidationError("User does not exist")
+
+    def check_email_verification(self, user: User) -> None:
+        """Check if user's email is verified."""
+        if not user.email_verified:
             raise serializers.ValidationError("Unverified account")
+
+    def check_seller_authorization(self, user: User) -> None:
+        """Check if seller account is authorized."""
+        if user.role == RoleEnum.SELLER.value:
+            query = SellerProfile.objects.get(user=user)
+            if not query.account_authorized:
+                raise serializers.ValidationError("Unauthorized account")
+
+    def update_user_login_status(self, user: User) -> None:
+        """Update user's login status."""
         user.logged_in = True
         user.save()
-        return validate_data

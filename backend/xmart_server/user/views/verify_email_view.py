@@ -39,7 +39,7 @@ class VerifyEmailView(View):
                     status=status.HTTP_400_BAD_REQUEST,
                 )
 
-            verification_record.user.account_verified = True
+            verification_record.user.email_verified = True
             verification_record.user.save()
             verification_record.verified = True
             verification_record.save()
