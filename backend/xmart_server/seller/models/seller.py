@@ -10,12 +10,15 @@ from user.models import RoleEnum, User
 class SellerProfile(models.Model):
     """Define seller profile schema."""
 
-    user = models.ForeignKey("user.User", on_delete=models.CASCADE, unique=True)
+    user = models.OneToOneField("user.User", on_delete=models.CASCADE, unique=True)
     company = models.CharField(max_length=100, blank=True, null=True)
     location = models.CharField(max_length=100, blank=True, null=True)
     physical_address = models.TextField(blank=True, null=True)
     company_address = models.TextField(blank=True, null=True)
     company_url = models.URLField(blank=True)
+    account_authorized = models.BooleanField(
+        help_text="Flag to define if account is authorized", default=False
+    )
 
     def __str__(self) -> str:
         """Define string representation for django admin."""

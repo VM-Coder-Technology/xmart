@@ -1,7 +1,7 @@
 """This module define API's config for product."""
 from typing import Any
 
-from django.http import HttpRequest
+from django.http import HttpRequest, HttpResponse
 from rest_framework import permissions, status, viewsets
 from rest_framework.response import Response
 from rest_framework_simplejwt.authentication import JWTAuthentication
@@ -19,8 +19,23 @@ class ProductViewsets(viewsets.ModelViewSet):
     authentication_classes = [JWTAuthentication]
     permission_classes = [permissions.IsAuthenticated, IsSeller]
 
+    def check_and_update_object(self, request: HttpRequest) -> HttpResponse:
+        """Check permissions and update object."""
+        self.check_object_permissions(request, self.get_object())
+
+    def update(self, request: HttpRequest, *args: Any, **kwargs: Any) -> Response:
+        """Update a product."""
+        self.check_and_update_object(request)
+        serializer = self.get_serializer(
+            self.get_object(), data=request.data, partial=True
+        )
+        serializer.is_valid(raise_exception=True)
+        serializer.save()
+        return Response(serializer.data, status=status.HTTP_202_ACCEPTED)
+
     def destroy(self, request: HttpRequest, *args: Any, **kwargs: Any) -> Response:
         """Destroy method to delete a resource."""
+        self.check_and_update_object(request)
         instance = self.get_object()
         instance.soft_delete = True
         instance.save()

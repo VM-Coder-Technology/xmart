@@ -1,10 +1,12 @@
 """Module containing views for managing product-category."""
+
 from typing import Any
 
 from django.http import HttpRequest
 from rest_framework import filters, viewsets
 from rest_framework.exceptions import MethodNotAllowed
 from rest_framework.permissions import IsAuthenticated
+from rest_framework.response import Response
 from rest_framework_simplejwt.authentication import JWTAuthentication
 
 from ..models import ProductCategory
@@ -21,12 +23,10 @@ class ProductCategoryViewSet(viewsets.ModelViewSet):
     authentication_classes = [JWTAuthentication]
     permission_classes = [IsAuthenticated]
 
-    def perform_update(self, serializer: ProductCategorySerializer) -> MethodNotAllowed:
-        """Restrict update method."""
+    def destroy(self, request: HttpRequest, *args: Any, **kwargs: Any) -> Response:
+        """Delete a product category."""
         raise MethodNotAllowed
 
-    def perform_destroy(
-        self, request: HttpRequest, *args: Any, **kwargs: Any
-    ) -> MethodNotAllowed:
-        """Restrict delete method."""
+    def update(self, request: HttpRequest, *args: Any, **kwargs: Any) -> Response:
+        """Update a product category."""
         raise MethodNotAllowed

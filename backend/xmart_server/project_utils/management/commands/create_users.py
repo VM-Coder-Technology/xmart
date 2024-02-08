@@ -40,7 +40,7 @@ class Command(BaseCommand):
                         password=password,
                         country_code=country_code,
                         phone_number=phone_number,
-                        account_verified=True,
+                        email_verified=True,
                     )
                     self.stdout.write(
                         self.style.SUCCESS(f"User {username} created successfully")

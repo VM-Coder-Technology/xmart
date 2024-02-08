@@ -26,13 +26,14 @@ class User(AbstractUser):
         help_text="Choice for role.",
         max_length=20,
     )
+
     USERNAME_FIELD = "email"  # e.g: "username", "email"
     EMAIL_FIELD = "email"
     logged_in = models.BooleanField(
         default=False, help_text="Flag to define user is login"
     )
-    account_verified = models.BooleanField(
-        help_text="Flag to define is account is verified", default=False
+    email_verified = models.BooleanField(
+        help_text="Flag to define is email is verified", default=False
     )
     REQUIRED_FIELDS = ["username"]
 

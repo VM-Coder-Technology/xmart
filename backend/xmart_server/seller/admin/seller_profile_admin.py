@@ -10,10 +10,12 @@ class SellerProfile_Admin(admin.ModelAdmin):
         "id",
         "user",
         "company",
+        "account_authorized",
     ]
     filter_horizontal = ()
-    list_filter = ["user", "company"]
+    list_filter = ["user", "company", "account_authorized"]
     fieldsets = ()
 
 
 admin.site.register(SellerProfile, SellerProfile_Admin)
+# account_authorized=True,

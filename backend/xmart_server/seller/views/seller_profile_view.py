@@ -1,7 +1,11 @@
 """This module define API's config for seller."""
 
-from rest_framework import generics
+from typing import Any
+
+from django.http import HttpRequest
+from rest_framework import generics, status
 from rest_framework.permissions import IsAuthenticated
+from rest_framework.response import Response
 from rest_framework_simplejwt.authentication import JWTAuthentication
 
 from ..models.seller import SellerProfile
@@ -22,3 +26,15 @@ class SellerProfileView(generics.RetrieveUpdateAPIView):
         queryset = self.get_queryset()
         obj = queryset.get(user=self.request.user)
         return obj
+
+    def retrieve(self, request: HttpRequest, *args: Any, **kwargs: Any) -> Response:
+        """Retrieve a seller profile."""
+        instance = self.get_object()
+        if instance.account_authorized:
+            serializer = self.get_serializer(instance)
+            return Response(serializer.data)
+        else:
+            return Response(
+                {"message": "Seller account is not authorized."},
+                status=status.HTTP_403_FORBIDDEN,
+            )

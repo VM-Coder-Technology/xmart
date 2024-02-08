@@ -17,6 +17,7 @@ def get_installed_apps(debug: bool) -> typing.List:
         "project_utils",
         "user",
         "seller",
+        "customer",
     ]
 
     third_party_packages = [
@@ -39,6 +40,7 @@ def get_middleware(debug: bool) -> typing.List:
     """Provide list of middleware for the application."""
     middleware = [
         "django.middleware.security.SecurityMiddleware",
+        "corsheaders.middleware.CorsMiddleware",
         "django.contrib.sessions.middleware.SessionMiddleware",
         "django.middleware.common.CommonMiddleware",
         "django.middleware.csrf.CsrfViewMiddleware",
