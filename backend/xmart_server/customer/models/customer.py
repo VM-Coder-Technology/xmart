@@ -11,7 +11,7 @@ class CustomerProfile(models.Model):
     """Define customer profile schema."""
 
     user = models.OneToOneField(
-        "user.User", on_delete=models.CASCADE, unique=True, help_text="User model"
+        "user.User", on_delete=models.CASCADE, help_text="User model"
     )
 
     def __str__(self) -> str:
