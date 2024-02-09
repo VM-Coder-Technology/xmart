@@ -18,13 +18,10 @@ class RegisterUserSerializer(serializers.ModelSerializer):
         model = User
         fields = (
             "email",
+            "username",
             "password",
             "password2",
-            "first_name",
-            "last_name",
-            "phone_number",
             "role",
-            "country_code",
         )
         extra_kwargs = {"password": {"write_only": True}}
 
@@ -47,9 +44,10 @@ class RegisterUserSerializer(serializers.ModelSerializer):
     def create(self, validated_data: dict) -> User:
         """Create user with email and password."""
         send_email = validated_data.pop("send_email", False)
-        user = User.objects.create_user(
-            **validated_data, username=validated_data["email"]
-        )
+        # user = User.objects.create_user(
+        #     **validated_data, username=validated_data["email"]
+        # )
+        user = User.objects.create_user(**validated_data)
 
         if send_email:
             self.create_email_verification(user)

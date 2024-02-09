@@ -25,7 +25,7 @@ class Command(BaseCommand):
                 password = user_data.get("password")
                 first_name = user_data.get("first_name")
                 last_name = user_data.get("last_name")
-                country_code = user_data.get("country_code")
+                # country_code = user_data.get("country_code")
                 phone_number = user_data.get("phone_number")
 
                 # Check if the user already exists
@@ -38,7 +38,7 @@ class Command(BaseCommand):
                         first_name=first_name,
                         last_name=last_name,
                         password=password,
-                        country_code=country_code,
+                        # country_code=country_code,
                         phone_number=phone_number,
                         email_verified=True,
                     )
