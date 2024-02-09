@@ -19,7 +19,7 @@ class Product(models.Model):
     soft_delete = models.BooleanField(default=False)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
-    image = models.ImageField(upload_to="media/product/", blank=True, null=True)
+    image = models.ImageField(upload_to="product/", blank=True, null=True)
 
     def __str__(self) -> CharField:
         """Return a string representation of the product type."""

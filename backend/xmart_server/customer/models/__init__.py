@@ -1,3 +1,3 @@
-from .add_to_cart import *
+from .cart import *
 from .customer import *
 from .location import *

@@ -6,8 +6,8 @@ from .views import AddToCartViewSet, CustomerAddressViewSet, CustomerProfileView
 
 router = DefaultRouter()
 router.register(r"customer", CustomerProfileView, basename="customer-api")
-router.register(r"customer-location", CustomerAddressViewSet)
-router.register(r"add-to-cart", AddToCartViewSet)
+router.register(r"customer-location", CustomerAddressViewSet, "customer-address-api")
+router.register(r"cart", AddToCartViewSet, basename="cart-api")
 urlpatterns = [
     path("", include(router.urls)),
 ]

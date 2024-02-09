@@ -1,7 +1,7 @@
 asgiref==3.7.2
 build==1.0.3
 CacheControl==0.13.1
-certifi==2023.11.17
+certifi==2024.2.2
 cfgv==3.4.0
 charset-normalizer==3.3.2
 cleo==2.1.0
@@ -55,7 +55,7 @@ trove-classifiers==2024.1.8
 typing_extensions==4.9.0
 tzdata==2023.4
 uritemplate==4.1.1
-urllib3==2.1.0
+urllib3==2.2.0
 virtualenv==20.25.0
--e git+https://github.com/VM-Coder-Technology/xmart.git@e0fe7885064f25918ed8f9e99791f5564c887d04#egg=xmart_server&subdirectory=backend
+-e git+https://github.com/VM-Coder-Technology/xmart.git@1e1b53cd0ffd03aa560065a757be2d4b59b84d69#egg=xmart_server&subdirectory=backend
 zipp==3.17.0

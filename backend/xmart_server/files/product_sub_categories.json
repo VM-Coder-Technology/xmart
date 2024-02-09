@@ -1,0 +1,38 @@
+[
+  {
+    "product_category": "Electronics",
+    "name": "Smartphones",
+    "description": "Explore our wide range of smartphones featuring the latest technology and innovative features.",
+    "image": null
+  },
+  {
+    "product_category": "Electronics",
+    "name": "Laptops",
+    "description": "Discover powerful laptops designed for productivity, gaming, and entertainment.",
+    "image": null
+  },
+  {
+    "product_category": "Home Decor",
+    "name": "Wall Art",
+    "description": "Add character to your walls with our collection of stylish wall art. Choose from a variety of paintings, prints, and wall hangings to enhance your home decor.",
+    "image": null
+  },
+  {
+    "product_category": "Home Decor",
+    "name": "Rugs",
+    "description": "Transform your floors with our selection of beautiful rugs. From area rugs to runners, our rugs come in a variety of sizes, colors, and patterns to suit any space.",
+    "image": null
+  },
+  {
+    "product_category": "Home Decor",
+    "name": "Cushions",
+    "description": "Transform your sofas and chairs with our luxurious cushions. Explore a wide selection of colors, patterns, and fabrics to create a cozy and inviting atmosphere in your home.",
+    "image": null
+  },
+  {
+    "product_category": "Home Decor",
+    "name": "Candles",
+    "description": "Set the mood and create ambiance with our scented candles. From soothing lavender to invigorating citrus, discover fragrances that uplift your senses and bring comfort to your home.",
+    "image": null
+  }
+]

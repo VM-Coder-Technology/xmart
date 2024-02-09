@@ -19,11 +19,41 @@
     "country_code": "+1",
     "password": "xmart@459"
   },
-    {
+  {
     "email": "seller_2@xmart.com",
     "username": "seller_2@xmart",
     "first_name": "seller_2@xmart",
     "last_name": "seller_2@xmart",
+    "phone_number": 987654321,
+    "role": "seller",
+    "country_code": "+1",
+    "password": "xmart@459"
+  },
+  {
+    "email": "customer2@xmart.com",
+    "username": "customer2@xmart",
+    "first_name": "customer2@xmart",
+    "last_name": "customer2@xmart",
+    "phone_number": 987654321,
+    "role": "customer",
+    "country_code": "+1",
+    "password": "xmart@459"
+  },
+  {
+    "email": "customer3@xmart.com",
+    "username": "customer3@xmart",
+    "first_name": "customer3@xmart",
+    "last_name": "customer3@xmart",
+    "phone_number": 987654321,
+    "role": "customer",
+    "country_code": "+1",
+    "password": "xmart@459"
+  },
+  {
+    "email": "seller_3@xmart.com",
+    "username": "seller_3@xmart",
+    "first_name": "seller_3@xmart",
+    "last_name": "seller_3@xmart",
     "phone_number": 987654321,
     "role": "seller",
     "country_code": "+1",
