@@ -3,36 +3,36 @@
     "product_category": "Electronics",
     "name": "Smartphones",
     "description": "Explore our wide range of smartphones featuring the latest technology and innovative features.",
-    "image": null
+    "image": "https://i.ytimg.com/vi/cJKQdzopuco/maxresdefault.jpg"
   },
   {
     "product_category": "Electronics",
     "name": "Laptops",
     "description": "Discover powerful laptops designed for productivity, gaming, and entertainment.",
-    "image": null
+    "image": "https://i.rtings.com/assets/pages/6S2WXjTl/best-laptop-medium.jpg"
   },
   {
     "product_category": "Home Decor",
     "name": "Wall Art",
     "description": "Add character to your walls with our collection of stylish wall art. Choose from a variety of paintings, prints, and wall hangings to enhance your home decor.",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/71xJIl-2D7L.jpg"
   },
   {
     "product_category": "Home Decor",
     "name": "Rugs",
     "description": "Transform your floors with our selection of beautiful rugs. From area rugs to runners, our rugs come in a variety of sizes, colors, and patterns to suit any space.",
-    "image": null
+    "image": "https://m.media-amazon.com/images/I/91KRLC8DQ6L._AC_UF894,1000_QL80_.jpg"
   },
   {
     "product_category": "Home Decor",
     "name": "Cushions",
     "description": "Transform your sofas and chairs with our luxurious cushions. Explore a wide selection of colors, patterns, and fabrics to create a cozy and inviting atmosphere in your home.",
-    "image": null
+    "image": "https://5.imimg.com/data5/UN/YB/VD/SELLER-67010221/cushion-500x500.jpg"
   },
   {
     "product_category": "Home Decor",
     "name": "Candles",
     "description": "Set the mood and create ambiance with our scented candles. From soothing lavender to invigorating citrus, discover fragrances that uplift your senses and bring comfort to your home.",
-    "image": null
+    "image": "https://5.imimg.com/data5/SELLER/Default/2022/6/PJ/LR/XK/82077063/decorating-candles-with-pressed-leaves.jpg"
   }
 ]

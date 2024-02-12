@@ -1,12 +1,13 @@
 """This module create test products sub category in database."""
 import json
+import os
 import sys
 from typing import Any
 
+from django.core.files.base import ContentFile
 from django.core.management.base import BaseCommand
+from project_utils.management import ImageDownloader, SuperuserManager
 from seller.models import ProductCategory, ProductSubCategory
-
-from .create_superuser import SuperuserManager
 
 
 class Command(BaseCommand):
@@ -31,11 +32,15 @@ class Command(BaseCommand):
         """Create a product subcategory from the given data."""
         product_category_name = self.extract_product_category_name(subcategory_data)
         product_category = self.get_or_create_product_category(product_category_name)
-        name = subcategory_data.get("name")
+        name = subcategory_data.get("name") + " Test"
         description = subcategory_data.get("description", "")
-        image = subcategory_data.get("image")
+        image_url = subcategory_data.get("image")
+        image_name = os.path.basename(image_url)
+        image_path = ImageDownloader.download_image(
+            self, f"media/product/category/{image_name}", image_url
+        )
         self.save_product_subcategory(
-            product_category, name, description, image, superuser_id
+            product_category, name, description, image_path, superuser_id
         )
 
     def extract_product_category_name(self, subcategory_data: dict) -> str:
@@ -47,6 +52,7 @@ class Command(BaseCommand):
     ) -> ProductCategory:
         """Get or create the product category."""
         try:
+            product_category_name = product_category_name + " Test"
             return ProductCategory.objects.get(name=product_category_name)
         except ProductCategory.DoesNotExist:
             error_message = (
@@ -61,17 +67,21 @@ class Command(BaseCommand):
         product_category: ProductCategory,
         name: str,
         description: str,
-        image: str,
+        image_path: str,
         superuser_id: int,
     ) -> None:
         """Save the product subcategory."""
         if not ProductSubCategory.objects.filter(name=name).exists():
-            ProductSubCategory.objects.create(
+            sub_category = ProductSubCategory.objects.create(
                 product_category=product_category,
                 name=name,
                 description=description,
-                image=image,
                 superuser_id=superuser_id,
+            )
+            if image_path:
+                self.add_sub_category_image(sub_category, image_path)
+            self.stdout.write(
+                self.style.SUCCESS(f"Product category {name} created successfully")
             )
             self.stdout.write(
                 self.style.SUCCESS(f"Product subcategory {name} created successfully")
@@ -80,3 +90,15 @@ class Command(BaseCommand):
             self.stdout.write(
                 self.style.SUCCESS(f"Product subcategory {name} already exists")
             )
+
+    def add_sub_category_image(
+        self, sub_category: ProductSubCategory, image_path: str
+    ) -> None:
+        """Add category image to product category."""
+        image_name = os.path.basename(image_path)
+        sub_category.image.save(
+            image_name,
+            ContentFile(open(image_path, "rb").read()),
+        )
+        sub_category.save()
+        os.remove(image_path)

@@ -5,10 +5,8 @@ from typing import Any
 
 from django.core.files.base import ContentFile
 from django.core.management.base import BaseCommand
+from project_utils.management import ImageDownloader, SuperuserManager
 from seller.models import ProductCategory
-
-from .create_superuser import SuperuserManager
-from .image_downloader import ImageDownloader
 
 
 class Command(BaseCommand):
@@ -33,7 +31,7 @@ class Command(BaseCommand):
     ) -> None:
         """Create product categories from the provided data."""
         for category_data in categories_data:
-            name = category_data.get("name")
+            name = category_data.get("name") + " Test"
             description = category_data.get("description", "")
             image_url = category_data.get("image")
             image_name = os.path.basename(image_url)
