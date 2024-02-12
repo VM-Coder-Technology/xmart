@@ -1,0 +1,37 @@
+[
+  {
+    "name": "Electronics",
+    "description": "Explore our wide range of electronic products including smartphones, laptops, tablets, cameras, and more. Find the latest technology and gadgets to enhance your digital lifestyle.",
+    "image": "https://t4.ftcdn.net/jpg/03/64/41/07/360_F_364410756_Ev3WoDfNyxO9c9n4tYIsU5YBQWAP3UF8.jpg"
+  },
+  {
+    "name": "Home Decor",
+    "description": "Transform your living space with our collection of stylish home decoration products. Choose from a variety of decor items including wall art, rugs, cushions, candles, and more to add personality and charm to your home.",
+    "image": "https://media.designcafe.com/wp-content/uploads/2022/09/19152202/luxury-home-decor.jpg"
+  },
+  {
+    "name": "Books",
+    "description": "Immerse yourself in the captivating world of literature with our extensive collection of books. From bestsellers to classics, fiction to non-fiction, explore a diverse range of genres and topics to satisfy every reader's interest.",
+    "image": "https://about.proquest.com/globalassets/proquest/media/images/decrotive/oldbooks.jpg"
+  },
+  {
+    "name": "Furniture",
+    "description": "Enhance your home or office decor with our stylish and functional furniture items. From sofas and chairs to tables and storage solutions, our furniture collection offers high-quality pieces designed to elevate any space.",
+    "image": "https://t4.ftcdn.net/jpg/03/71/92/67/240_F_371926762_MdmDMtJbXt7DoaDrxFP0dp9Nq1tSFCnR.jpg"
+  },
+  {
+    "name": "Toys",
+    "description": "Spark joy and imagination with our wide selection of toys for children of all ages. From educational toys to action figures, dolls to board games, our toys are designed to entertain, inspire, and encourage creative play.",
+    "image": "https://t4.ftcdn.net/jpg/00/48/10/67/360_F_48106748_5uLqRWQ7bp328aOWJ5SxXaEQ7g4AcHQY.jpg"
+  },
+  {
+    "name": "Clothing",
+    "description": "Discover the latest fashion trends and wardrobe essentials with our stylish collection of clothing for men, women, and children. From casual wear to formal attire, find the perfect outfit for any occasion.",
+    "image": "https://www.shutterstock.com/image-photo/stack-colorful-clothes-pile-clothing-600nw-2203081765.jpg"
+  },
+  {
+    "name": "Sports Equipment",
+    "description": "Stay active and fit with our range of high-quality sports equipment and accessories. Whether you're into running, cycling, yoga, or team sports, we have everything you need to pursue your fitness goals.",
+    "image": "https://www.shutterstock.com/image-vector/sport-equipment-vector-icons-set-260nw-1917104765.jpg"
+  }
+]
