@@ -1,0 +1,38 @@
+[
+    {
+        "name": "Book",
+        "price": 500,
+        "stock": 5,
+        "description": "",
+        "image": null,
+        "seller": "seller_1@xmart.com",
+        "product_category": 1
+    },
+    {
+        "name": "Book",
+        "price": 300,
+        "stock": 8,
+        "description": "",
+        "image": null,
+        "seller": "seller_2@xmart.com",
+        "product_category": 2
+    },
+    {
+        "name": "Gym",
+        "price": 800,
+        "stock": 6,
+        "description": "",
+        "image": null,
+        "seller": "seller_2@xmart.com",
+        "product_category": 3
+    },
+    {
+        "name": "Gym",
+        "price": 800,
+        "stock": 6,
+        "description": "",
+        "image": null,
+        "seller": "customer@xmart.com",
+        "product_category": 3
+    }
+]

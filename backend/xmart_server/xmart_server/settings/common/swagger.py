@@ -1,5 +1,4 @@
 """This module provides swagger UI configuration."""
-from __future__ import annotations
 
 from drf_yasg import openapi
 from drf_yasg.views import get_schema_view

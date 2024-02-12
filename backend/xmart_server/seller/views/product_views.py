@@ -2,9 +2,8 @@
 from typing import Any
 
 from django.http import HttpRequest, HttpResponse
-from rest_framework import permissions, status, viewsets
+from rest_framework import status, viewsets
 from rest_framework.response import Response
-from rest_framework_simplejwt.authentication import JWTAuthentication
 
 from ..models import Product
 from ..permissions import IsSeller
@@ -16,14 +15,15 @@ class ProductViewsets(viewsets.ModelViewSet):
 
     queryset = Product.objects.filter(soft_delete=False)
     serializer_class = ProductSerializer
-    authentication_classes = [JWTAuthentication]
-    permission_classes = [permissions.IsAuthenticated, IsSeller]
+    permission_classes = [IsSeller]
 
     def check_and_update_object(self, request: HttpRequest) -> HttpResponse:
         """Check permissions and update object."""
         self.check_object_permissions(request, self.get_object())
 
-    def update(self, request: HttpRequest, *args: Any, **kwargs: Any) -> Response:
+    def partial_update(
+        self, request: HttpRequest, *args: Any, **kwargs: Any
+    ) -> Response:
         """Update a product."""
         self.check_and_update_object(request)
         serializer = self.get_serializer(
@@ -41,4 +41,11 @@ class ProductViewsets(viewsets.ModelViewSet):
         instance.save()
         return Response(
             {"Product removed successfully."}, status=status.HTTP_204_NO_CONTENT
+        )
+
+    def update(self, request: HttpRequest, *args: Any, **kwargs: Any) -> Response:
+        """Disable PUT requests."""
+        return Response(
+            {"message": "PUT method is not allowed"},
+            status=status.HTTP_405_METHOD_NOT_ALLOWED,
         )

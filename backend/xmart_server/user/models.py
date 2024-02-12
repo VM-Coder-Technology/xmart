@@ -15,11 +15,9 @@ class User(AbstractUser):
     """Provide fields for User Model."""
 
     id = models.AutoField(primary_key=True)
+    email = models.EmailField(unique=True)
     phone_number = models.BigIntegerField(
         blank=True, help_text="User phone number", null=True
-    )
-    country_code = models.CharField(
-        max_length=3, help_text="Country Code", blank=False, null=False
     )
     role = models.CharField(
         choices=((role.value, role.name) for role in RoleEnum),
