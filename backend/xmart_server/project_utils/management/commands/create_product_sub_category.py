@@ -37,7 +37,7 @@ class Command(BaseCommand):
         image_url = subcategory_data.get("image")
         image_name = os.path.basename(image_url)
         image_path = ImageDownloader.download_image(
-            self, f"media/product/category/{image_name}", image_url
+            self, f"media/product/sub_category/{image_name}", image_url
         )
         self.save_product_subcategory(
             product_category, name, description, image_path, superuser_id
@@ -80,9 +80,6 @@ class Command(BaseCommand):
             )
             if image_path:
                 self.add_sub_category_image(sub_category, image_path)
-            self.stdout.write(
-                self.style.SUCCESS(f"Product category {name} created successfully")
-            )
             self.stdout.write(
                 self.style.SUCCESS(f"Product subcategory {name} created successfully")
             )

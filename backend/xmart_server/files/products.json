@@ -1,38 +1,138 @@
 [
-    {
-        "name": "Book",
-        "price": 500,
-        "stock": 5,
-        "description": "",
-        "image": null,
-        "seller": "seller_1@xmart.com",
-        "product_category": 1
-    },
-    {
-        "name": "Book",
-        "price": 300,
-        "stock": 8,
-        "description": "",
-        "image": null,
-        "seller": "seller_2@xmart.com",
-        "product_category": 2
-    },
-    {
-        "name": "Gym",
-        "price": 800,
-        "stock": 6,
-        "description": "",
-        "image": null,
-        "seller": "seller_2@xmart.com",
-        "product_category": 3
-    },
-    {
-        "name": "Gym",
-        "price": 800,
-        "stock": 6,
-        "description": "",
-        "image": null,
-        "seller": "customer@xmart.com",
-        "product_category": 3
-    }
+  {
+    "name": "iPhone 13 Pro",
+    "price": 1099,
+    "stock": 50,
+    "description": "The iPhone 13 Pro takes the smartphone experience to the next level with its stunning display, powerful performance, and advanced camera system.",
+    "image": "https://cdn.mos.cms.futurecdn.net/kWcJaVDKbrd548xLhKfWcc.jpg",
+    "product_category": "Smartphones"
+  },
+  {
+    "name": "Samsung Galaxy S21 Ultra",
+    "price": 1199,
+    "stock": 45,
+    "description": "Experience the pinnacle of mobile innovation with the Samsung Galaxy S21 Ultra. Its revolutionary features and cutting-edge technology redefine what a smartphone can do.",
+    "image": "https://i.ytimg.com/vi/WK8PXMAdtnQ/maxresdefault.jpg",
+    "product_category": "Smartphones"
+  },
+  {
+    "name": "Google Pixel 6 Pro",
+    "price": 899,
+    "stock": 60,
+    "description": "The Google Pixel 6 Pro is designed to deliver exceptional performance, stunning photography, and seamless integration with your favorite Google apps and services.",
+    "image": "https://m-cdn.phonearena.com/images/reviews/238927-image/Google-Pixel-6-Pro-Review-017.jpg",
+    "product_category": "Smartphones"
+  },
+  {
+    "name": "OnePlus 9 Pro",
+    "price": 999,
+    "stock": 55,
+    "description": "Unleash the power of speed with the OnePlus 9 Pro. Its sleek design, smooth performance, and exceptional camera capabilities make it the perfect companion for modern life.",
+    "image": "https://fdn.gsmarena.com/imgroot/reviews/21/oneplus-9-pro-long-term/lifestyle/-1200w5/gsmarena_001.jpg",
+    "product_category": "Smartphones"
+  },
+  {
+    "name": "Xiaomi Mi 11 Ultra",
+    "price": 1099,
+    "stock": 40,
+    "description": "Experience true flagship performance with the Xiaomi Mi 11 Ultra. Its stunning display, powerful processor, and versatile camera system redefine smartphone excellence.",
+    "image": "https://www.reliancedigital.in/wp-content/uploads/2021/08/Mi_11_Ultra_4.jpg",
+    "product_category": "Smartphones"
+  },
+  {
+    "name": "Sony Xperia 1 III",
+    "price": 1299,
+    "stock": 35,
+    "description": "Elevate your mobile experience with the Sony Xperia 1 III. Its cutting-edge features, cinematic display, and pro-level camera capabilities set it apart from the rest.",
+    "image": "https://img.photographyblog.com/reviews/sony_xperia_1_iii/sony_xperia_1_iii_08.jpg",
+    "product_category": "Smartphones"
+  },
+  {
+    "name": "Huawei P50 Pro",
+    "price": 1099,
+    "stock": 30,
+    "description": "Discover the future of photography with the Huawei P50 Pro. Its revolutionary camera technology, stunning design, and powerful performance redefine smartphone innovation.",
+    "image": "https://www.trustedreviews.com/wp-content/uploads/sites/54/2022/03/Huawei-P50-Pro-7.jpg",
+    "product_category": "Smartphones"
+  },
+  {
+    "name": "Dell XPS 13",
+    "price": 1299,
+    "stock": 100,
+    "description": "The Dell XPS 13 is a powerful and compact laptop with a stunning InfinityEdge display.",
+    "image": "https://i.ytimg.com/vi/V8ZjK7xP5rg/maxresdefault.jpg",
+    "product_category": "Laptops"
+  },
+  {
+    "name": "MacBook Air",
+    "price": 999,
+    "stock": 50,
+    "description": "The MacBook Air is known for its sleek design, impressive performance, and long battery life.",
+    "image": "https://cdn.mos.cms.futurecdn.net/bY3YssKRe8E4Zn2NGkFtkL-480-80.jpg",
+    "product_category": "Laptops"
+  },
+  {
+    "name": "Lenovo ThinkPad X1 Carbon",
+    "price": 1499,
+    "stock": 75,
+    "description": "The Lenovo ThinkPad X1 Carbon is a premium business laptop known for its durability and performance.",
+    "image": "https://i.pcmag.com/imagery/reviews/04nwrNt8d5J58uOPDhHfRiP-6.fit_lim.size_1050x.jpg",
+    "product_category": "Laptops"
+  },
+  {
+    "name": "HP Spectre x360",
+    "price": 1199,
+    "stock": 80,
+    "description": "The HP Spectre x360 is a versatile convertible laptop with a stunning design and powerful performance.",
+    "image": "https://static.digit.in/review-6.jpg",
+    "product_category": "Laptops"
+  },
+  {
+    "name": "Asus ZenBook 14",
+    "price": 999,
+    "stock": 60,
+    "description": "The Asus ZenBook 14 is a sleek and lightweight laptop with a powerful processor and impressive battery life.",
+    "image": "https://i.pcmag.com/imagery/reviews/04pFm7wcytBYYBoAYUYEPMD-8.fit_lim.size_1050x.jpg",
+    "product_category": "Laptops"
+  },
+  {
+    "name": "Microsoft Surface Laptop 4",
+    "price": 1299,
+    "stock": 70,
+    "description": "The Microsoft Surface Laptop 4 offers a premium design, vibrant display, and excellent performance.",
+    "image": "https://static1.makeuseofimages.com/wordpress/wp-content/uploads/2021/04/Surface-laptop-4-headline-shot.png",
+    "product_category": "Laptops"
+  },
+  {
+    "name": "Acer Swift 5",
+    "price": 899,
+    "stock": 45,
+    "description": "The Acer Swift 5 is an ultra-lightweight laptop with a powerful processor and long battery life, perfect for on-the-go productivity.",
+    "image": "https://cdn1.smartprix.com/rx-ihtOT2Xjx-w420-h420/acer-swift-5-sf514-5.jpg",
+    "product_category": "Laptops"
+  },
+  {
+    "name": "Sunset Ocean Waves Canvas Wall Art",
+    "price": 59,
+    "stock": 10,
+    "description": "Bring the serene beauty of a sunset ocean view into your home with this stunning canvas wall art. Perfect for creating a peaceful atmosphere in any room.",
+    "image": "https://www.shutterstock.com/image-vector/laser-cut-panel-set-vector-260nw-2177927039.jpg",
+    "product_category": "Wall Art"
+  },
+  {
+    "name": "Abstract Geometric Shapes Metal Wall Art",
+    "price": 79,
+    "stock": 8,
+    "description": "Add a modern touch to your living space with this abstract metal wall art featuring geometric shapes and bold colors. A stylish choice for contemporary interiors.",
+    "image": "https://www.shutterstock.com/image-vector/laser-cut-panel-set-vector-260nw-2177927039.jpg",
+    "product_category": "Wall Art"
+  },
+  {
+    "name": "Vintage Floral Botanical Prints Set",
+    "price": 39,
+    "stock": 15,
+    "description": "Enhance the beauty of your home with this charming set of vintage floral botanical prints. Each print adds a touch of nature-inspired elegance to your walls.",
+    "image": "https://as1.ftcdn.net/v2/jpg/05/53/45/26/1000_F_553452675_4QQ7EWCWsp9JVwbX20RXTCQ1I1WeAt0u.jpg",
+    "product_category": "Wall Art"
+  }
 ]

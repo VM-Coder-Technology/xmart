@@ -23,5 +23,7 @@ class Command(BaseCommand):
                 self.style.SUCCESS("____Creating sub product category____")
             )
             call_command("create_product_sub_category")
+            self.stdout.write(self.style.SUCCESS("____Creating product____"))
+            call_command("create_products")
         except Exception as e:
             raise CommandError(f"An error occurred: {str(e)}")
