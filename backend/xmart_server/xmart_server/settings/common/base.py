@@ -47,17 +47,26 @@ TEMPLATES = [
 
 WSGI_APPLICATION = "xmart_server.wsgi.application"
 
+# DATABASES = {
+#     "default": {
+#         "ENGINE": "django.db.backends.postgresql",
+#         "NAME": env("POSTGRES_NAME"),
+#         "USER": env("POSTGRES_USER_NAME"),
+#         "PASSWORD": env("POSTGRES_PASSWORD"),
+#         "HOST": env("POSTGRES_HOST"),
+#         "PORT": int(env("POSTGRES_PORT")),
+#     }
+# }
 DATABASES = {
     "default": {
-        "ENGINE": "django.db.backends.postgresql",
-        "NAME": env("POSTGRES_NAME"),
-        "USER": env("POSTGRES_USER_NAME"),
-        "PASSWORD": env("POSTGRES_PASSWORD"),
-        "HOST": env("POSTGRES_HOST"),
-        "PORT": int(env("POSTGRES_PORT")),
+        "ENGINE": "django.db.backends.mysql",
+        "NAME": env("MYSQL_NAME"),
+        "USER": env("MYSQL_USER_NAME"),
+        "PASSWORD": env("MYSQL_PASSWORD"),
+        "HOST": env("MYSQL_HOST"),
+        "PORT": int(env("MYSQL_PORT")),
     }
 }
-
 # Internationalization
 # https://docs.djangoproject.com/en/4.1/topics/i18n/
 
