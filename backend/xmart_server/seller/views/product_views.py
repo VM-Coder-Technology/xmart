@@ -2,7 +2,8 @@
 from typing import Any
 
 from django.http import HttpRequest, HttpResponse
-from rest_framework import status, viewsets
+from django_filters.rest_framework import DjangoFilterBackend
+from rest_framework import filters, status, viewsets
 from rest_framework.response import Response
 
 from ..models import Product
@@ -16,6 +17,12 @@ class ProductViewsets(viewsets.ModelViewSet):
     queryset = Product.objects.filter(soft_delete=False)
     serializer_class = ProductSerializer
     permission_classes = [IsSeller]
+    filter_backends = [
+        DjangoFilterBackend,
+        filters.SearchFilter,
+    ]
+    filterset_fields = ["product_category"]
+    search_fields = ["name"]
 
     def check_and_update_object(self, request: HttpRequest) -> HttpResponse:
         """Check permissions and update object."""

@@ -12,7 +12,7 @@ class Product(models.Model):
     product_category = models.ForeignKey(
         "seller.ProductSubCategory", on_delete=models.DO_NOTHING
     )
-    price = models.IntegerField(blank=False, null=False)
+    price = models.FloatField(blank=False, null=False)
     stock = models.IntegerField(blank=False, null=False)
     description = models.TextField(blank=True, null=True)
     active = models.BooleanField(default=True)

@@ -20,7 +20,7 @@ class Cart(models.Model):
     product = models.ManyToManyField(
         "seller.Product", help_text="Product model", blank=True
     )
-    total_price = models.IntegerField(default=0)
+    total_price = models.FloatField(default=0)
 
     def __str__(self) -> str:
         """Define string representation for django admin."""

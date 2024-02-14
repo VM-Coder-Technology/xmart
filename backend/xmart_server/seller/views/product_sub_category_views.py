@@ -21,6 +21,7 @@ class ProductSubCategoryViewSet(viewsets.ModelViewSet):
         DjangoFilterBackend,
         filters.SearchFilter,
     ]
+
     search_fields = ["name"]
     filterset_fields = ["product_category"]
 
