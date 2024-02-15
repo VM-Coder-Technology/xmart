@@ -1,3 +1,4 @@
+"""Define admin panel for payment process."""
 from customer.models import Payment
 from django.contrib import admin
 

@@ -5,7 +5,7 @@ from django.db import migrations
 
 
 class Migration(migrations.Migration):
-    """Define alter operations for product schema changes"""
+    """Define alter operations for product schema changes."""
 
     dependencies = [
         ("seller", "0002_alter_product_price"),

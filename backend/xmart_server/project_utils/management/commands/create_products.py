@@ -47,11 +47,11 @@ class Command(BaseCommand):
 
     def extract_product_category_name(self, product_data: dict) -> str:
         """Extract the product category name from the product data."""
-        return product_data.get("product_category", "")
+        return product_data.get("product_sub_category", "")
 
     def save_product(
         self,
-        product_category: ProductSubCategory,
+        product_sub_category: ProductSubCategory,
         name: str,
         description: str,
         image_path: str,
@@ -62,7 +62,7 @@ class Command(BaseCommand):
         """Save the product subcategory."""
         if not Product.objects.filter(name=name).exists():
             product = Product.objects.create(
-                product_category=product_category,
+                product_sub_category=product_sub_category,
                 name=name,
                 description=description,
                 seller_id=seller_id,
@@ -90,7 +90,7 @@ class Command(BaseCommand):
     def create_product(self, product_data: dict, seller_id: int) -> None:
         """Create product from json file."""
         product_sub_category_name = self.extract_product_category_name(product_data)
-        product_category = self.get_or_create_product_category(
+        product_sub_category = self.get_or_create_product_category(
             product_sub_category_name
         )
         name = product_data.get("name") + " Test"
@@ -103,7 +103,7 @@ class Command(BaseCommand):
             self, f"media/product/products/{image_name}", image_url
         )
         self.save_product(
-            product_category,
+            product_sub_category,
             name,
             description,
             image_path,
