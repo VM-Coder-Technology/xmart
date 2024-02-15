@@ -21,7 +21,10 @@ class ProductViewsets(viewsets.ModelViewSet):
         DjangoFilterBackend,
         filters.SearchFilter,
     ]
-    filterset_fields = ["product_category"]
+    filterset_fields = [
+        "product_sub_category",
+        "product_sub_category__product_category",
+    ]
     search_fields = ["name"]
 
     def check_and_update_object(self, request: HttpRequest) -> HttpResponse:

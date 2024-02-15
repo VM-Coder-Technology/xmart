@@ -10,7 +10,7 @@ class ProductAdmin(admin.ModelAdmin):
     list_display = [
         "id",
         "name",
-        "product_category",
+        "product_sub_category",
         "price",
         "stock",
         "soft_delete",
@@ -18,7 +18,7 @@ class ProductAdmin(admin.ModelAdmin):
         "updated_at",
     ]
     filter_horizontal = ()
-    list_filter = ["product_category", "active", "seller", "soft_delete"]
+    list_filter = ["product_sub_category", "active", "seller", "soft_delete"]
     fieldsets = ()
 
 

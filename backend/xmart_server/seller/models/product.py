@@ -9,7 +9,7 @@ class Product(models.Model):
 
     seller = models.ForeignKey("seller.SellerProfile", on_delete=models.DO_NOTHING)
     name = models.CharField(max_length=255)
-    product_category = models.ForeignKey(
+    product_sub_category = models.ForeignKey(
         "seller.ProductSubCategory", on_delete=models.DO_NOTHING
     )
     price = models.FloatField(blank=False, null=False)

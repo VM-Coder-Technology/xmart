@@ -6,14 +6,15 @@ from django.db import migrations, models
 
 class Migration(migrations.Migration):
     """Initial migration class for the product app."""
+
     dependencies = [
-        ('seller', '0001_initial'),
+        ("seller", "0001_initial"),
     ]
 
     operations = [
         migrations.AlterField(
-            model_name='product',
-            name='price',
+            model_name="product",
+            name="price",
             field=models.FloatField(),
         ),
     ]

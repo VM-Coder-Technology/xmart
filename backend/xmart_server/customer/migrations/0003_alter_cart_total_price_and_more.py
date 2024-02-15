@@ -6,19 +6,20 @@ from django.db import migrations, models
 
 class Migration(migrations.Migration):
     """Initial migration class for the payment app."""
+
     dependencies = [
-        ('customer', '0002_payment'),
+        ("customer", "0002_payment"),
     ]
 
     operations = [
         migrations.AlterField(
-            model_name='cart',
-            name='total_price',
+            model_name="cart",
+            name="total_price",
             field=models.FloatField(default=0),
         ),
         migrations.AlterField(
-            model_name='payment',
-            name='Razorpay_payment_id',
+            model_name="payment",
+            name="Razorpay_payment_id",
             field=models.CharField(max_length=100),
         ),
     ]
